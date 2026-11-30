@@ -78,6 +78,34 @@ El software de control está organizado en los paquetes de ROS 2 (`marc5_apilado
 
 ---
 
+### Firmware ESP32 (ESP-IDF en C — corre en la placa)
+
+| Librería / Periférico | Uso |
+|-----------------------|-----|
+| `driver/gptimer` | Temporizador de hardware para generación precisa de pulsos `STEP` |
+| `driver/ledc` | Generación de señales `PWM` a 50 Hz para servomotores MG996R (J4 y pinza) |
+| `driver/pulse_cnt` (`PCNT`) | Conteo por hardware de flancos en líneas `STEP` para estimación articular |
+| `driver/gpio` | Control digital de dirección (`DIR`) y habilitación de drivers (`ENN`) |
+| `driver/uart` | Comunicación serial USB-UART a 115 200 bit/s con verificación CRC |
+
+### Librerías y paquetes en PC (ROS 2 Humble / Python — corren en Ubuntu)
+
+| Librería / Paquete | Versión | Uso |
+|--------------------|---------|-----|
+| `rclpy` / `ROS 2` | Humble | Comunicación de nodos, servicios (`/confirm_home`, `/stop`) y acciones |
+| `moveit_task_constructor` | Humble | Planificación cinemática por etapas (toma, traslado y colocación) |
+| `pyserial` | ≥ 3.5 | Transporte serial USB-UART y precarga por lotes con CRC al ESP32 |
+| `numpy` | ≥ 1.24 | Interpolación polinomial quíntica de Hermite y cuantización a pulsos |
+| `PyYAML` | ≥ 6.0 | Lectura de coordenadas de estaciones (`apilado.yaml`) y límites articulares |
+
+---
+
+## 🎥 Demostración
+
+**Video demostrativo (YouTube):** [▶️ Ver video](https://youtu.be/TKl-KPCkeFw)
+
+---
+
 ⚠️ Retos Técnicos Resueltos
 Interferencia electromagnética y alimentación en servos: Al operar cerca del tendido de 24 V, los servos MG996R presentaban vibraciones erráticas y caídas de tensión al moverse simultáneamente. Se resolvió separando señales y potencia mediante pares trenzados UTP y manteniendo J4 fijo a 90° durante el ciclo de apilado.
 
@@ -87,3 +115,4 @@ Calibración de reducción y micropaso: Se ajustó la escala del driver a 80 000
 
 
 ---
+*Sistemas Programables · ISC TecNM León · ago-dic-2026*

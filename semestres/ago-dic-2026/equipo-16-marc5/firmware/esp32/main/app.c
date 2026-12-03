@@ -1,3 +1,11 @@
+/* ============================================
+ * Proyecto:  M.A.R.C-5 (Manipulador Articulado Robótico Colaborativo de 5 ejes)
+ * Archivo:   app.c
+ * Objetivo:  Punto de entrada del firmware en ESP-IDF; inicializa periféricos y atiende comandos seriales USB-UART.
+ * Equipo:    Hernández Hernández José Manuel (23240073), Sepúlveda Becerra Frida Paulina (23240043), Silva Sánchez Enrique (23240035)
+ * Materia:   Sistemas Programables — ISC TecNM León
+ * Semestre:  ago-dic-2026
+ * ============================================ */
 #include "board.h"
 #include "protocol.h"
 #include "driver/uart.h"

@@ -1,3 +1,11 @@
+/* ============================================
+ * Proyecto:  M.A.R.C-5 (Manipulador Articulado Robótico Colaborativo de 5 ejes)
+ * Archivo:   motion.h
+ * Objetivo:  Ejecución determinística de segmentos STEP/DIR y rampas de movimiento articular.
+ * Equipo:    Hernández Hernández José Manuel (23240073), Sepúlveda Becerra Frida Paulina (23240043), Silva Sánchez Enrique (23240035)
+ * Materia:   Sistemas Programables — ISC TecNM León
+ * Semestre:  ago-dic-2026
+ * ============================================ */
 #ifndef MARC5_MOTION_H
 #define MARC5_MOTION_H
 

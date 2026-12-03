@@ -7,7 +7,7 @@
 ### Integrantes del Equipo
 | Nombre | Matrícula | Rol en el Proyecto | GitHub |
 |--------|-----------|--------------------|--------|
-| Silva Sánchez Enrique | 23240035 | 🔧 Firmware ESP-IDF, ROS 2 & 🔩 Hardware | @usuario |
+| Silva Sánchez Enrique | 23240035 | 🔧 Firmware ESP-IDF, ROS 2 & 🔩 Hardware | @enriquesilva1012 |
 | Hernández Hernández José Manuel | 23240073 | ⚙️ Integración de Espacio de Trabajo & Pruebas | @Punisher |
 | Sepúlveda Becerra Frida Paulina | 23240043 | 📝 Documentación Técnica, Diagramas & Git | @Frida-Sepulveda |
 
@@ -76,6 +76,12 @@ El software de control está organizado en los paquetes de ROS 2 (`marc5_apilado
   ```bash
   pip install -r servidor/requirements.txt
 
+### Modo simulación (gemelo digital en RViz2)
+ros2 launch marc5_apilado_mtc apilado.launch.py mode:=sim
+
+### Modo físico (conexión USB-UART con ESP32)
+ros2 launch marc5_apilado_mtc apilado.launch.py mode:=esp32 port:=/dev/ttyACM0
+
 ---
 
 ### Firmware ESP32 (ESP-IDF en C — corre en la placa)
@@ -102,11 +108,15 @@ El software de control está organizado en los paquetes de ROS 2 (`marc5_apilado
 
 ## 🎥 Demostración
 
-**Video demostrativo (YouTube):** [▶️ Ver video](https://youtu.be/TKl-KPCkeFw)
+**Video demostrativo (YouTube):** [▶️ Ver video]
+https://youtu.be/TKl-KPCkeFw
+
+**Reporte técnico final: (docs/Reporte_Proyecto_Final_M.A.R.C-5.pdf)
+Incluye los roles individuales, desarrollo y conclusiones por integrante.
 
 ---
 
-⚠️ Retos Técnicos Resueltos
+## ⚠️ Retos Técnicos Resueltos
 Interferencia electromagnética y alimentación en servos: Al operar cerca del tendido de 24 V, los servos MG996R presentaban vibraciones erráticas y caídas de tensión al moverse simultáneamente. Se resolvió separando señales y potencia mediante pares trenzados UTP y manteniendo J4 fijo a 90° durante el ciclo de apilado.
 
 Desviación en trayectorias rectas: En las primeras pruebas cartesianas la pinza descendía ~10 mm por debajo de lo previsto. Se calibraron las cotas reales en el archivo URDF y se añadieron puntos intermedios con interpolación quíntica de Hermite.
